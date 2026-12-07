@@ -1,0 +1,33 @@
+/* Every color, font and size in one place. The board is always dark, like
+   the real thing, so there is no light theme. */
+:root {
+  color-scheme: dark;
+
+  --color-bg: #0c0c0d;
+  --color-surface: #161719;
+  --color-line: #26272b;
+  --color-control-line: #34353a;
+  --color-ink: #e9e6dc;
+  --color-ink-strong: #f2efe6;
+  --color-muted: #a9a59a;
+  --color-faint: #8d897f;
+
+  /* Uppercase flaps, buttons, links */
+  --color-amber: #ffc23d;
+  --color-amber-hover: #ffd77a;
+  --color-on-amber: #1a1406;
+
+  --flap-top: #292a2e;
+  --flap-bottom: #202124;
+  --flap-hinge: #0a0a0b;
+  --flap-upper: var(--color-amber);
+  --flap-lower: var(--color-ink-strong);
+
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-flap: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --radius-control: 10px;
+  --radius-board: 14px;
+  --control-height: 52px;
+}
