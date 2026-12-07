@@ -1,0 +1,241 @@
+/* The safe-area insets clear the notch and home bar when installed */
+.page {
+  min-height: 100vh;
+  padding: max(56px, env(safe-area-inset-top))
+    max(24px, env(safe-area-inset-right)) max(64px, env(safe-area-inset-bottom))
+    max(24px, env(safe-area-inset-left));
+}
+
+.column {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  font-family: var(--font-flap);
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: var(--color-amber);
+}
+
+.tagline {
+  font-size: 16px;
+  color: var(--color-muted);
+}
+
+.install {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+/* Label row, then text box and buttons side by side, then the counter. The
+   field's own box steps aside (display: contents) so the buttons line up
+   with the text box, not with the label or counter. */
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  row-gap: 8px;
+}
+
+.field {
+  display: contents;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.fieldHead {
+  grid-column: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Quiet button in the label row, sized for a finger without looking big */
+.textButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  margin: -8px -10px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--color-amber);
+  font: 500 14px var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+/* Touch screens keep :hover after a tap, so only real pointers get it */
+@media (hover: hover) {
+  .textButton:hover {
+    color: var(--color-amber-hover);
+    background: var(--color-surface);
+  }
+}
+
+.input {
+  grid-column: 1;
+  grid-row: 2;
+  width: 100%;
+  min-width: 0;
+  height: var(--control-height);
+  padding: 0 16px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-control-line);
+  background: var(--color-surface);
+  color: var(--color-ink-strong);
+  font: 400 18px var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Flaps left, under the right end of the text box */
+.room {
+  grid-column: 1;
+  grid-row: 3;
+  justify-self: end;
+  font: 400 13px var(--font-mono);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-faint);
+}
+
+.roomLow {
+  color: var(--color-amber);
+}
+
+.buttons {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button {
+  height: var(--control-height);
+  padding: 0 20px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-control-line);
+  background: var(--color-surface);
+  color: var(--color-ink-strong);
+  font: 500 16px var(--font-sans);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--color-faint);
+}
+
+.primary {
+  border: 0;
+  padding: 0 22px;
+  background: var(--color-amber);
+  color: var(--color-on-amber);
+  font-weight: 600;
+}
+
+.primary:hover {
+  background: var(--color-amber-hover);
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid var(--color-line);
+  padding-top: 20px;
+}
+
+/* Icon-only link, with a finger-sized hit area */
+.footerLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-block: -6px;
+  border-radius: 8px;
+  color: var(--color-faint);
+}
+
+.footerLink:hover {
+  color: var(--color-ink-strong);
+}
+
+/* Too narrow for the text box and buttons side by side: buttons go under
+   the counter */
+@media (max-width: 800px) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .buttons {
+    grid-column: 1;
+    grid-row: 4;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: max(28px, env(safe-area-inset-top))
+      max(16px, env(safe-area-inset-right))
+      max(32px, env(safe-area-inset-bottom))
+      max(16px, env(safe-area-inset-left));
+  }
+
+  .column {
+    gap: 20px;
+  }
+
+  .title {
+    font-size: 34px;
+  }
+
+  .install {
+    display: none;
+  }
+
+  /* Re-roll full width, Copy and Share side by side under it */
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .primary {
+    grid-column: 1 / -1;
+  }
+}

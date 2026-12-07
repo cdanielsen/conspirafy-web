@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Source of the app icon: the PNGs in public/ are rendered from this.
+       Everything sits inside the maskable safe zone (a circle of radius 205
+       around the centre), so the same art works as the maskable icon. -->
+  <rect width="512" height="512" fill="#0c0c0d"/>
+  <!-- One flap: lighter top half, darker bottom half -->
+  <rect x="136" y="96" width="240" height="320" rx="22" fill="#202124"/>
+  <path d="M158 96h196a22 22 0 0 1 22 22v138H136V118a22 22 0 0 1 22-22z" fill="#2b2c30"/>
+  <!-- A condensed C in amber -->
+  <path d="M300 204q0-38-44-38t-44 44v92q0 44 44 44t44-38" fill="none" stroke="#ffc23d" stroke-width="38"/>
+  <!-- The hinge, over the letter like on a real board -->
+  <rect x="136" y="253" width="240" height="6" fill="#0a0a0b"/>
+</svg>

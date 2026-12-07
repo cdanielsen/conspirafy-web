@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26"><rect x="1" y="1" width="24" height="24" rx="4" fill="#202124"/><rect x="1" y="1" width="24" height="12" rx="4" fill="#2b2c30"/><rect x="1" y="12.5" width="24" height="1" fill="#0a0a0b"/><text x="13" y="19.5" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="17" fill="#ffc23d">C</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="96 96 320 320">
+  <!-- The app icon (design/app-icon.svg) cropped to the flap, for browser tabs -->
+  <!-- One flap: lighter top half, darker bottom half -->
+  <rect x="136" y="96" width="240" height="320" rx="22" fill="#202124"/>
+  <path d="M158 96h196a22 22 0 0 1 22 22v138H136V118a22 22 0 0 1 22-22z" fill="#2b2c30"/>
+  <!-- A condensed C in amber -->
+  <path d="M300 204q0-38-44-38t-44 44v92q0 44 44 44t44-38" fill="none" stroke="#ffc23d" stroke-width="38"/>
+  <!-- The hinge, over the letter like on a real board -->
+  <rect x="136" y="253" width="240" height="6" fill="#0a0a0b"/>
+</svg>

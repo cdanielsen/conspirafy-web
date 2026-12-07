@@ -1,0 +1,57 @@
+import type { CSSProperties } from "react";
+
+import { STEP_MS, type Flap } from "../hooks/useFlipBoard";
+import styles from "./SplitFlapBoard.module.css";
+
+interface Props {
+  flaps: Flap[];
+  cols: number;
+  /** The text as it settles on the board, for screen readers */
+  label: string;
+  /** No room for another character */
+  full: boolean;
+}
+
+const isUpper = (char: string) => char !== char.toLowerCase();
+
+export default function SplitFlapBoard({ flaps, cols, label, full }: Props) {
+  return (
+    <section className={styles.board} aria-label="Split-flap board">
+      <div className={styles.strip}>
+        <span>NOW TRANSMITTING</span>
+        {full && <span className={styles.full}>BOARD FULL</span>}
+      </div>
+
+      <p className="visually-hidden">{label}</p>
+      <div
+        className={styles.grid}
+        style={
+          { "--cols": cols, "--step": `${STEP_MS * 2}ms` } as CSSProperties
+        }
+        aria-hidden="true"
+        data-testid="flaps"
+      >
+        {flaps.map((flap, i) => (
+          <div
+            // Flaps are fixed positions on the board, so the index is the identity
+            // eslint-disable-next-line @eslint-react/no-array-index-key
+            key={i}
+            className={
+              flap.flipping ? `${styles.flap} ${styles.flipping}` : styles.flap
+            }
+          >
+            <span
+              className={
+                isUpper(flap.char)
+                  ? `${styles.glyph} ${styles.upper}`
+                  : styles.glyph
+              }
+            >
+              {flap.char}
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
