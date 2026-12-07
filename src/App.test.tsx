@@ -181,3 +181,23 @@ it("links to the repo from the footer icon", () => {
       .getAttribute("href"),
   ).toBe("https://github.com/cdanielsen/conspirafy-web");
 });
+
+it("shares just the link through the share sheet", async () => {
+  const share = vi.fn<(data: ShareData) => Promise<void>>(() =>
+    Promise.resolve(),
+  );
+  vi.stubGlobal("navigator", { share });
+  render(<App />);
+  fireEvent.change(input(), { target: { value: "wake up" } });
+  await waitFor(() => {
+    expect(boardText().toLowerCase()).toBe("wake up");
+  });
+  fireEvent.click(screen.getByRole("button", { name: /share link/i }));
+
+  await waitFor(() => {
+    expect(share).toHaveBeenCalledTimes(1);
+  });
+  const [data] = share.mock.lastCall ?? [{}];
+  expect(Object.keys(data)).toEqual(["url"]);
+  expect(new URL(data.url ?? "").searchParams.get("q")).toBe(boardText());
+});

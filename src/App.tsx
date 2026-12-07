@@ -112,7 +112,9 @@ export default function App() {
     const url = shareUrl(claim.cased);
     if (typeof navigator.share === "function") {
       try {
-        await navigator.share({ title: "cOnSpIrAfY", text: claim.cased, url });
+        // The link alone: share targets (iOS Copy, Messages, Slack...) glue
+        // text and title onto the URL, and the claim is in the link anyway
+        await navigator.share({ url });
       } catch {
         // Dismissed the share sheet
       }
