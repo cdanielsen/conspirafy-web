@@ -153,3 +153,31 @@ it("suggests a claim when asked", async () => {
     expect(boardText().toLowerCase()).toBe(input().value.toLowerCase());
   });
 });
+
+it("counts down the flaps left as you type", () => {
+  render(<App />);
+  fireEvent.change(input(), { target: { value: "wake up" } });
+  // 88 flaps on the wide board, 7 used
+  expect(screen.getByText("81 left")).toBeTruthy();
+  fireEvent.change(input(), { target: { value: "wake up " } });
+  expect(screen.getByText("80 left")).toBeTruthy();
+  expect(input().getAttribute("aria-describedby")).toContain(
+    screen.getByText("80 left").id,
+  );
+});
+
+it("says the board is full in the counter", async () => {
+  render(<App />);
+  fireEvent.change(input(), { target: { value: "unbelievable ".repeat(8) } });
+  expect(await screen.findByText("Board full")).toBeTruthy();
+  expect(screen.getByText("BOARD FULL")).toBeTruthy();
+});
+
+it("links to the repo from the footer icon", () => {
+  render(<App />);
+  expect(
+    screen
+      .getByRole("link", { name: "conspirafy-web on GitHub" })
+      .getAttribute("href"),
+  ).toBe("https://github.com/cdanielsen/conspirafy-web");
+});

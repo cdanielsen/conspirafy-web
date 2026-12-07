@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { fitText, isFull, layoutBoard } from "./layout";
+import { fitText, fits, layoutBoard, roomLeft } from "./layout";
 
 const rowsOf = (cells: string[], cols: number) =>
   Array.from({ length: cells.length / cols }, (_, r) =>
@@ -49,10 +49,33 @@ describe("layoutBoard", () => {
   });
 });
 
-describe("isFull", () => {
-  it("is true when one more character would not fit", () => {
-    expect(isFull("abcd efgh", { cols: 4, rows: 2 })).toBe(true);
-    expect(isFull("abcd efg", { cols: 4, rows: 2 })).toBe(false);
+describe("roomLeft", () => {
+  const size = { cols: 4, rows: 2 };
+
+  it("counts the empty end of the last row and the empty rows below", () => {
+    expect(roomLeft("", size)).toBe(8);
+    expect(roomLeft("ab", size)).toBe(6);
+    expect(roomLeft("abcd ef", size)).toBe(2);
+  });
+
+  it("counts a typed trailing space", () => {
+    expect(roomLeft("ab ", size)).toBe(5);
+  });
+
+  it("is 0 exactly when not one more character fits", () => {
+    for (const text of [
+      "abcd efgh",
+      "abcd efg",
+      "abcd ",
+      "abcd ef ",
+      "ab cd ef",
+    ]) {
+      expect(roomLeft(text, size) === 0).toBe(!fits(`${text}x`, size));
+    }
+  });
+
+  it("is 0 when the text already overflows", () => {
+    expect(roomLeft("one two three", size)).toBe(0);
   });
 });
 

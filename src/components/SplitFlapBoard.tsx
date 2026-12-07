@@ -8,29 +8,18 @@ interface Props {
   cols: number;
   /** The text as it settles on the board, for screen readers */
   label: string;
-  count: number;
   /** No room for another character */
   full: boolean;
 }
 
 const isUpper = (char: string) => char !== char.toLowerCase();
 
-export default function SplitFlapBoard({
-  flaps,
-  cols,
-  label,
-  count,
-  full,
-}: Props) {
+export default function SplitFlapBoard({ flaps, cols, label, full }: Props) {
   return (
     <section className={styles.board} aria-label="Split-flap board">
       <div className={styles.strip}>
         <span>NOW TRANSMITTING</span>
-        {full ? (
-          <span className={styles.full}>BOARD FULL</span>
-        ) : (
-          <span>{count} CHARS</span>
-        )}
+        {full && <span className={styles.full}>BOARD FULL</span>}
       </div>
 
       <p className="visually-hidden">{label}</p>

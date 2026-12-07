@@ -57,6 +57,8 @@
 
 .field {
   flex: 999 1 420px;
+  /* Let the text box shrink below its natural width on narrow screens */
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -100,9 +102,18 @@
   }
 }
 
+.inputWrap {
+  position: relative;
+  display: flex;
+}
+
 .input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
   height: var(--control-height);
-  padding: 0 16px;
+  /* Room on the right for the counter */
+  padding: 0 112px 0 16px;
   border-radius: var(--radius-control);
   border: 1px solid var(--color-control-line);
   background: var(--color-surface);
@@ -110,6 +121,23 @@
   font: 400 18px var(--font-sans);
   letter-spacing: 0;
   text-transform: none;
+}
+
+/* Flaps left, inside the right end of the text box */
+.room {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font: 400 13px var(--font-mono);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-faint);
+}
+
+.roomLow {
+  color: var(--color-amber);
 }
 
 .buttons {
@@ -151,16 +179,26 @@
 }
 
 .footer {
+  display: flex;
+  justify-content: center;
   border-top: 1px solid var(--color-line);
   padding-top: 20px;
-  font-size: 13px;
-  color: var(--color-faint);
 }
 
+/* Icon-only link, with a finger-sized hit area */
 .footerLink {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-block: -6px;
+  border-radius: 8px;
+  color: var(--color-faint);
+}
+
+.footerLink:hover {
+  color: var(--color-ink-strong);
 }
 
 @media (max-width: 600px) {

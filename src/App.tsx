@@ -8,7 +8,7 @@ import { GitHubIcon, RerollIcon, ShuffleIcon } from "./components/icons";
 import { useFlipBoard, type FlipMotion } from "./hooks/useFlipBoard";
 import { useMediaQuery } from "./hooks/useMediaQuery";
 import { randomClaim } from "./lib/claims";
-import { fitText, fits, isFull, layoutBoard } from "./lib/layout";
+import { fitText, fits, layoutBoard, roomLeft } from "./lib/layout";
 import { recase } from "./lib/recase";
 
 const DEFAULT_TEXT = "The moon landing was filmed in a parking garage";
@@ -61,6 +61,9 @@ export default function App() {
     [claim.cased, size],
   );
   const flaps = useFlipBoard(cells, motion, reduceMotion);
+  const left = overflow
+    ? 0
+    : Math.min(roomLeft(claim.text, size), MAX_LENGTH - claim.text.length);
 
   // "Copied" goes back to "Copy" after a moment
   useEffect(() => {
@@ -140,8 +143,7 @@ export default function App() {
           flaps={flaps}
           cols={size.cols}
           label={claim.cased}
-          count={claim.text.length}
-          full={overflow || isFull(claim.text, size)}
+          full={left === 0}
         />
 
         <div className={styles.controls}>
@@ -159,26 +161,36 @@ export default function App() {
                 Need a claim?
               </button>
             </div>
-            <input
-              id={inputId}
-              className={styles.input}
-              type="text"
-              value={claim.text}
-              maxLength={MAX_LENGTH}
-              autoComplete="off"
-              spellCheck={false}
-              enterKeyHint="go"
-              aria-describedby={`${inputId}-hint`}
-              onChange={(event) => {
-                edit(event.target.value);
-              }}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") {
-                  event.preventDefault();
-                  rollAgain();
+            <div className={styles.inputWrap}>
+              <input
+                id={inputId}
+                className={styles.input}
+                type="text"
+                value={claim.text}
+                maxLength={MAX_LENGTH}
+                autoComplete="off"
+                spellCheck={false}
+                enterKeyHint="go"
+                aria-describedby={`${inputId}-room ${inputId}-hint`}
+                onChange={(event) => {
+                  edit(event.target.value);
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    event.preventDefault();
+                    rollAgain();
+                  }
+                }}
+              />
+              <span
+                id={`${inputId}-room`}
+                className={
+                  left <= 10 ? `${styles.room} ${styles.roomLow}` : styles.room
                 }
-              }}
-            />
+              >
+                {left === 0 ? "Board full" : `${left} left`}
+              </span>
+            </div>
             <span id={`${inputId}-hint`} className="visually-hidden">
               Press Enter to re-roll
             </span>
@@ -215,9 +227,9 @@ export default function App() {
           <a
             className={styles.footerLink}
             href="https://github.com/cdanielsen/conspirafy-web"
+            aria-label="conspirafy-web on GitHub"
           >
             <GitHubIcon />
-            conspirafy-web on GitHub
           </a>
         </footer>
       </div>

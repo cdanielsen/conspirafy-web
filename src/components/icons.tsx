@@ -22,8 +22,8 @@ export function GitHubIcon() {
   return (
     <svg
       aria-hidden="true"
-      width="16"
-      height="16"
+      width="22"
+      height="22"
       viewBox="0 0 16 16"
       fill="currentColor"
     >
