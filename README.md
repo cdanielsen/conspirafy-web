@@ -10,4 +10,4 @@ npm run dev     # Vite dev server
 npm run ci      # lint, typecheck, test, build
 ```
 
-Hosted on Netlify. Every pull request, and every push to one, gets a deploy preview; `main` deploys to production.
+Live at <https://conspirafy.netlify.app>, hosted on Netlify. Every pull request, and every push to one, gets a deploy preview; `main` deploys to production.
