@@ -66,21 +66,6 @@ export default function SplitFlapBoard({
           </div>
         ))}
       </div>
-
-      <div className={styles.legend}>
-        <span
-          className={styles.key}
-          style={{ "--swatch": "var(--flap-upper)" } as CSSProperties}
-        >
-          UPPERCASE
-        </span>
-        <span
-          className={styles.key}
-          style={{ "--swatch": "var(--flap-lower)" } as CSSProperties}
-        >
-          lowercase
-        </span>
-      </div>
     </section>
   );
 }

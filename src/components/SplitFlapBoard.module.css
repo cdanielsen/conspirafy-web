@@ -76,28 +76,6 @@
   }
 }
 
-.legend {
-  display: flex;
-  gap: 20px;
-  padding: 16px 2px 0;
-  font-size: 13px;
-  color: var(--color-faint);
-}
-
-.key {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.key::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-  background: var(--swatch);
-}
-
 @media (max-width: 600px) {
   .board {
     padding: 14px 12px 16px;

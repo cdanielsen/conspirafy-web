@@ -1,6 +1,6 @@
 # conspirafy-web
 
-A web frontend for [conspirafy](https://www.npmjs.com/package/conspirafy): type a claim and watch it land on a split-flap board, every letter flipping a coin between upper and lower case.
+A web frontend for [conspirafy](https://github.com/cdanielsen/conspirafy) ([npm](https://www.npmjs.com/package/conspirafy)): type a claim and watch it land on a split-flap board, every letter flipping a coin between upper and lower case.
 
 ## Development
 

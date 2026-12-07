@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import styles from "./App.module.css";
 import SplitFlapBoard from "./components/SplitFlapBoard";
-import { RerollIcon } from "./components/icons";
+import { GitHubIcon, RerollIcon } from "./components/icons";
 import { useFlipBoard, type FlipMotion } from "./hooks/useFlipBoard";
 import { useMediaQuery } from "./hooks/useMediaQuery";
 import { layoutBoard } from "./lib/layout";
@@ -96,10 +96,10 @@ export default function App() {
           <div className={styles.titles}>
             <h1 className={styles.title}>cOnSpIrAfY</h1>
             <p className={styles.tagline}>
-              Type a claim. The board decides how credible it looks.
+              Type your claim. tHEn LeT thE BoARd coOK
             </p>
           </div>
-          <p className={styles.install}>npm i conspirafy</p>
+          <p className={styles.install}>npx conspirafy</p>
         </header>
 
         <SplitFlapBoard
@@ -161,11 +161,12 @@ export default function App() {
         </div>
 
         <footer className={styles.footer}>
-          <span>
-            Every letter flips a coin: heads uppercase, tails lowercase.
-          </span>
-          <a href="https://www.npmjs.com/package/conspirafy">
-            conspirafy on npm
+          <a
+            className={styles.footerLink}
+            href="https://github.com/cdanielsen/conspirafy-web"
+          >
+            <GitHubIcon />
+            conspirafy-web on GitHub
           </a>
         </footer>
       </div>
