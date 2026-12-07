@@ -48,20 +48,18 @@
   color: var(--color-muted);
 }
 
+/* Label row, then text box and buttons side by side, then the counter. The
+   field's own box steps aside (display: contents) so the buttons line up
+   with the text box, not with the label or counter. */
 .controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: flex-end;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  row-gap: 8px;
 }
 
 .field {
-  flex: 999 1 420px;
-  /* Let the text box shrink below its natural width on narrow screens */
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  display: contents;
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -70,6 +68,7 @@
 }
 
 .fieldHead {
+  grid-column: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -102,18 +101,13 @@
   }
 }
 
-.inputWrap {
-  position: relative;
-  display: flex;
-}
-
 .input {
-  flex: 1;
+  grid-column: 1;
+  grid-row: 2;
   width: 100%;
   min-width: 0;
   height: var(--control-height);
-  /* Room on the right for the counter */
-  padding: 0 112px 0 16px;
+  padding: 0 16px;
   border-radius: var(--radius-control);
   border: 1px solid var(--color-control-line);
   background: var(--color-surface);
@@ -123,13 +117,11 @@
   text-transform: none;
 }
 
-/* Flaps left, inside the right end of the text box */
+/* Flaps left, under the right end of the text box */
 .room {
-  position: absolute;
-  right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
+  grid-column: 1;
+  grid-row: 3;
+  justify-self: end;
   font: 400 13px var(--font-mono);
   letter-spacing: 0;
   text-transform: none;
@@ -141,7 +133,8 @@
 }
 
 .buttons {
-  flex: 1 1 auto;
+  grid-column: 2;
+  grid-row: 2;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -199,6 +192,20 @@
 
 .footerLink:hover {
   color: var(--color-ink-strong);
+}
+
+/* Too narrow for the text box and buttons side by side: buttons go under
+   the counter */
+@media (max-width: 800px) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .buttons {
+    grid-column: 1;
+    grid-row: 4;
+    margin-top: 8px;
+  }
 }
 
 @media (max-width: 600px) {

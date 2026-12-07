@@ -161,36 +161,34 @@ export default function App() {
                 Need a claim?
               </button>
             </div>
-            <div className={styles.inputWrap}>
-              <input
-                id={inputId}
-                className={styles.input}
-                type="text"
-                value={claim.text}
-                maxLength={MAX_LENGTH}
-                autoComplete="off"
-                spellCheck={false}
-                enterKeyHint="go"
-                aria-describedby={`${inputId}-room ${inputId}-hint`}
-                onChange={(event) => {
-                  edit(event.target.value);
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter") {
-                    event.preventDefault();
-                    rollAgain();
-                  }
-                }}
-              />
-              <span
-                id={`${inputId}-room`}
-                className={
-                  left <= 10 ? `${styles.room} ${styles.roomLow}` : styles.room
+            <input
+              id={inputId}
+              className={styles.input}
+              type="text"
+              value={claim.text}
+              maxLength={MAX_LENGTH}
+              autoComplete="off"
+              spellCheck={false}
+              enterKeyHint="go"
+              aria-describedby={`${inputId}-room ${inputId}-hint`}
+              onChange={(event) => {
+                edit(event.target.value);
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                  event.preventDefault();
+                  rollAgain();
                 }
-              >
-                {left === 0 ? "Board full" : `${left} left`}
-              </span>
-            </div>
+              }}
+            />
+            <span
+              id={`${inputId}-room`}
+              className={
+                left <= 10 ? `${styles.room} ${styles.roomLow}` : styles.room
+              }
+            >
+              {left === 0 ? "Board full" : `${left} left`}
+            </span>
             <span id={`${inputId}-hint`} className="visually-hidden">
               Press Enter to re-roll
             </span>
