@@ -1,6 +1,9 @@
+/* The safe-area insets clear the notch and home bar when installed */
 .page {
   min-height: 100vh;
-  padding: 56px 24px 64px;
+  padding: max(56px, env(safe-area-inset-top))
+    max(24px, env(safe-area-inset-right)) max(64px, env(safe-area-inset-bottom))
+    max(24px, env(safe-area-inset-left));
 }
 
 .column {
@@ -162,7 +165,10 @@
 
 @media (max-width: 600px) {
   .page {
-    padding: 28px 16px 32px;
+    padding: max(28px, env(safe-area-inset-top))
+      max(16px, env(safe-area-inset-right))
+      max(32px, env(safe-area-inset-bottom))
+      max(16px, env(safe-area-inset-left));
   }
 
   .column {

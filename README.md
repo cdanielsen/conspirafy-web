@@ -2,6 +2,8 @@
 
 A web frontend for [conspirafy](https://github.com/cdanielsen/conspirafy) ([npm](https://www.npmjs.com/package/conspirafy)): type a claim and watch it land on a split-flap board, every letter flipping a coin between upper and lower case.
 
+Installable as an app (PWA): add it to your home screen and it opens full screen and works offline. The app icon's source is `design/app-icon.svg`; the PNGs in `public/` are rendered from it.
+
 ## Development
 
 ```sh
