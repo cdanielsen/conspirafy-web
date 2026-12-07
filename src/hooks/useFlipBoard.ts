@@ -42,8 +42,9 @@ export function useFlipBoard(
     const from = shownRef.current;
     const settleAt = target.map((char, i) => {
       if (reduceMotion) return 0;
-      const current = from[i];
-      const unchanged = current.char === char && !current.flipping;
+      // Undefined for a flap on a row that was just added
+      const current = from[i] as Flap | undefined;
+      const unchanged = current?.char === char && !current.flipping;
       // Blank flaps stay put even on a full re-roll
       if (unchanged && (char === " " || !motion.all)) return 0;
       return (

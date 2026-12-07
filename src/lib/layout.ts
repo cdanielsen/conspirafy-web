@@ -1,23 +1,22 @@
 export interface BoardSize {
   cols: number;
+  /** The most rows the board can grow to */
   rows: number;
+  /** Rows shown even when the text needs fewer; defaults to `rows` */
+  minRows?: number;
 }
 
 export interface BoardLayout {
   /** One character per flap, row by row; blank flaps are spaces */
   cells: string[];
+  /** Rows on the board: what the text needs, within minRows and rows */
+  rows: number;
   /** Whether some of the text didn't fit on the board */
   overflow: boolean;
 }
 
-/**
- * Word-wraps text onto a board of flaps, like a departures display: words
- * never split across rows unless one is longer than a whole row.
- */
-export function layoutBoard(
-  text: string,
-  { cols, rows }: BoardSize,
-): BoardLayout {
+/** Word-wraps text into lines of at most `cols` characters */
+function wrap(text: string, cols: number): string[] {
   const lines: string[] = [];
   let line = "";
 
@@ -36,12 +35,37 @@ export function layoutBoard(
     }
   }
   if (line) lines.push(line);
+  return lines;
+}
+
+/**
+ * Word-wraps text onto a board of flaps, like a departures display: words
+ * never split across rows unless one is longer than a whole row.
+ */
+export function layoutBoard(text: string, size: BoardSize): BoardLayout {
+  const { cols, rows: maxRows, minRows = maxRows } = size;
+  const lines = wrap(text, cols);
+  const rows = Math.min(maxRows, Math.max(minRows, lines.length));
 
   const cells: string[] = [];
   for (let r = 0; r < rows; r++) {
-    const row = lines[r] ?? "";
-    for (let c = 0; c < cols; c++) cells.push(row[c] ?? " ");
+    const line = lines[r] ?? "";
+    for (let c = 0; c < cols; c++) cells.push(line[c] ?? " ");
   }
 
-  return { cells, overflow: lines.length > rows };
+  return { cells, rows, overflow: lines.length > maxRows };
+}
+
+export const fits = (text: string, size: BoardSize) =>
+  !layoutBoard(text, size).overflow;
+
+/** Whether the board can't take even one more character at the end */
+export const isFull = (text: string, size: BoardSize) =>
+  !fits(`${text}x`, size);
+
+/** The longest start of `text` that fits on the board */
+export function fitText(text: string, size: BoardSize): string {
+  let end = text.length;
+  while (end > 0 && !fits(text.slice(0, end), size)) end--;
+  return text.slice(0, end).trimEnd();
 }

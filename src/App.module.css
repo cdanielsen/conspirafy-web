@@ -64,6 +64,39 @@
   color: var(--color-muted);
 }
 
+.fieldHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Quiet button in the label row, sized for a finger without looking big */
+.textButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  margin: -8px -10px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--color-amber);
+  font: 500 14px var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+/* Touch screens keep :hover after a tap, so only real pointers get it */
+@media (hover: hover) {
+  .textButton:hover {
+    color: var(--color-amber-hover);
+    background: var(--color-surface);
+  }
+}
+
 .input {
   height: var(--control-height);
   padding: 0 16px;

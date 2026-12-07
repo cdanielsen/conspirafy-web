@@ -9,8 +9,8 @@ interface Props {
   /** The text as it settles on the board, for screen readers */
   label: string;
   count: number;
-  capacity: number;
-  overflow: boolean;
+  /** No room for another character */
+  full: boolean;
 }
 
 const isUpper = (char: string) => char !== char.toLowerCase();
@@ -20,19 +20,16 @@ export default function SplitFlapBoard({
   cols,
   label,
   count,
-  capacity,
-  overflow,
+  full,
 }: Props) {
   return (
     <section className={styles.board} aria-label="Split-flap board">
       <div className={styles.strip}>
         <span>NOW TRANSMITTING</span>
-        {overflow ? (
+        {full ? (
           <span className={styles.full}>BOARD FULL</span>
         ) : (
-          <span>
-            {count} / {capacity} CHARS
-          </span>
+          <span>{count} CHARS</span>
         )}
       </div>
 

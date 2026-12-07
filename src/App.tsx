@@ -1,18 +1,15 @@
 import { conspirafy } from "conspirafy";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 
 import styles from "./App.module.css";
+import { MAX_LENGTH, NARROW, WIDE } from "./boardSizes";
 import SplitFlapBoard from "./components/SplitFlapBoard";
-import { GitHubIcon, RerollIcon } from "./components/icons";
+import { GitHubIcon, RerollIcon, ShuffleIcon } from "./components/icons";
 import { useFlipBoard, type FlipMotion } from "./hooks/useFlipBoard";
 import { useMediaQuery } from "./hooks/useMediaQuery";
-import { layoutBoard } from "./lib/layout";
+import { randomClaim } from "./lib/claims";
+import { fitText, fits, isFull, layoutBoard } from "./lib/layout";
 import { recase } from "./lib/recase";
-
-/** Same number of flaps either way: 22 × 4 wide, 11 × 8 on a phone */
-export const MAX_LENGTH = 88;
-const WIDE = { cols: 22, rows: 4 };
-const NARROW = { cols: 11, rows: 8 };
 
 const DEFAULT_TEXT = "The moon landing was filmed in a parking garage";
 
@@ -20,15 +17,29 @@ const ARRIVAL: FlipMotion = { all: true, spread: 20 };
 const TYPING: FlipMotion = { all: false, spread: 4 };
 const reroll = (): FlipMotion => ({ all: true, spread: 16 });
 
-/** Text shared in the link (?q=), else the default */
-function initialText(): string {
-  const shared = new URLSearchParams(window.location.search).get("q");
-  return shared ? shared.slice(0, MAX_LENGTH) : DEFAULT_TEXT;
+interface Claim {
+  /** What's in the text box */
+  text: string;
+  /** The same text as it shows on the board */
+  cased: string;
 }
 
-function shareUrl(text: string): string {
+const fresh = (text: string): Claim => ({ text, cased: conspirafy(text) });
+
+/**
+ * A shared link (?q=) carries the casing it was shared with, so it opens on
+ * exactly the board the sender saw; otherwise the default claim, rolled.
+ */
+function initialClaim(): Claim {
+  const shared = new URLSearchParams(window.location.search).get("q");
+  if (!shared) return fresh(DEFAULT_TEXT);
+  const text = shared.slice(0, MAX_LENGTH);
+  return { text, cased: text };
+}
+
+function shareUrl(cased: string): string {
   const url = new URL(window.location.href);
-  url.search = new URLSearchParams({ q: text }).toString();
+  url.search = new URLSearchParams({ q: cased }).toString();
   url.hash = "";
   return url.toString();
 }
@@ -36,18 +47,18 @@ function shareUrl(text: string): string {
 type Feedback = "copied" | "linkCopied" | null;
 
 export default function App() {
-  const [text, setText] = useState(initialText);
-  const [cased, setCased] = useState(() => conspirafy(text));
+  const [claim, setClaim] = useState(initialClaim);
   const [motion, setMotion] = useState(ARRIVAL);
   const [feedback, setFeedback] = useState<Feedback>(null);
+  const inputId = useId();
 
   const narrow = useMediaQuery("(max-width: 600px)");
   const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const size = narrow ? NARROW : WIDE;
 
   const { cells, overflow } = useMemo(
-    () => layoutBoard(cased, size),
-    [cased, size],
+    () => layoutBoard(claim.cased, size),
+    [claim.cased, size],
   );
   const flaps = useFlipBoard(cells, motion, reduceMotion);
 
@@ -62,9 +73,32 @@ export default function App() {
     };
   }, [feedback]);
 
+  const edit = (next: string) => {
+    let text = next.slice(0, MAX_LENGTH);
+    // The board sets the limit. Deletions always go through (turning a phone
+    // can leave the board overflowing). Text that doesn't fit is cut to what
+    // does, unless the edit was in the middle: cutting then would drop the
+    // ending you already had, so the keystroke is refused instead.
+    if (!fits(text, size) && text.length >= claim.text.length) {
+      const editInMiddle =
+        claim.text.length > 0 && text.endsWith(claim.text.slice(-1));
+      if (editInMiddle) return;
+      text = fitText(text, size);
+    }
+    setClaim({ text, cased: recase(claim.cased, text) });
+    setMotion(TYPING);
+    setFeedback(null);
+  };
+
+  const rollAgain = (text = claim.text) => {
+    setClaim(fresh(text));
+    setMotion(reroll());
+    setFeedback(null);
+  };
+
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(cased);
+      await navigator.clipboard.writeText(claim.cased);
       setFeedback("copied");
     } catch {
       // Clipboard blocked (e.g. insecure context): nothing to confirm
@@ -72,10 +106,10 @@ export default function App() {
   };
 
   const share = async () => {
-    const url = shareUrl(text);
+    const url = shareUrl(claim.cased);
     if (typeof navigator.share === "function") {
       try {
-        await navigator.share({ title: "cOnSpIrAfY", text: cased, url });
+        await navigator.share({ title: "cOnSpIrAfY", text: claim.cased, url });
       } catch {
         // Dismissed the share sheet
       }
@@ -105,39 +139,56 @@ export default function App() {
         <SplitFlapBoard
           flaps={flaps}
           cols={size.cols}
-          label={cased}
-          count={text.length}
-          capacity={MAX_LENGTH}
-          overflow={overflow}
+          label={claim.cased}
+          count={claim.text.length}
+          full={overflow || isFull(claim.text, size)}
         />
 
         <div className={styles.controls}>
-          <label className={styles.field}>
-            Your claim
+          <div className={styles.field}>
+            <div className={styles.fieldHead}>
+              <label htmlFor={inputId}>Your claim</label>
+              <button
+                type="button"
+                className={styles.textButton}
+                onClick={() => {
+                  rollAgain(randomClaim(claim.text));
+                }}
+              >
+                <ShuffleIcon />
+                Need a claim?
+              </button>
+            </div>
             <input
+              id={inputId}
               className={styles.input}
               type="text"
-              value={text}
+              value={claim.text}
               maxLength={MAX_LENGTH}
               autoComplete="off"
               spellCheck={false}
+              enterKeyHint="go"
+              aria-describedby={`${inputId}-hint`}
               onChange={(event) => {
-                const next = event.target.value;
-                setText(next);
-                setCased(recase(cased, next));
-                setMotion(TYPING);
-                setFeedback(null);
+                edit(event.target.value);
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                  event.preventDefault();
+                  rollAgain();
+                }
               }}
             />
-          </label>
+            <span id={`${inputId}-hint`} className="visually-hidden">
+              Press Enter to re-roll
+            </span>
+          </div>
           <div className={styles.buttons}>
             <button
               type="button"
               className={`${styles.button} ${styles.primary}`}
               onClick={() => {
-                setCased(conspirafy(text));
-                setMotion(reroll());
-                setFeedback(null);
+                rollAgain();
               }}
             >
               <RerollIcon />
