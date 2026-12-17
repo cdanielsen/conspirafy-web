@@ -4,6 +4,7 @@ import { useEffect, useId, useMemo, useState } from "react";
 import styles from "./App.module.css";
 import { MAX_LENGTH, NARROW, WIDE } from "./boardSizes";
 import SplitFlapBoard from "./components/SplitFlapBoard";
+import ThemeSwitch from "./components/ThemeSwitch";
 import { GitHubIcon, RerollIcon, ShuffleIcon } from "./components/icons";
 import { useFlipBoard, type FlipMotion } from "./hooks/useFlipBoard";
 import { useMediaQuery } from "./hooks/useMediaQuery";
@@ -138,7 +139,10 @@ export default function App() {
               Type your claim. tHEn LeT thE BoARd coOK
             </p>
           </div>
-          <p className={styles.install}>npx conspirafy</p>
+          <div className={styles.headerEnd}>
+            <ThemeSwitch />
+            <p className={styles.install}>npx conspirafy</p>
+          </div>
         </header>
 
         <SplitFlapBoard
