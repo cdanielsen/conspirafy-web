@@ -34,9 +34,16 @@
   --color-accent-text: light-dark(#995200, #ffc23d);
   --color-accent-text-hover: light-dark(#6e3b00, #ffd77a);
 
+  /* The board's housing sits a step darker than the flaps in both themes,
+     so each flap reads as a separate tile */
+  --board-bg: light-dark(#e4ddcc, #161719);
+  --board-label: light-dark(#5c584e, #8d897f);
+  --board-alert: light-dark(#8a4a00, #ffc23d);
   --board-shadow: light-dark(rgb(60 50 20 / 0.12), rgb(0 0 0 / 0.5));
   --flap-top: light-dark(#fdfbf6, #292a2e);
-  --flap-bottom: light-dark(#f1ece0, #202124);
+  --flap-bottom: light-dark(#f3eee3, #202124);
+  /* A hairline around each flap; dark mode needs none */
+  --flap-outline: light-dark(rgb(60 50 20 / 0.16), transparent);
   --flap-hinge: light-dark(#c9c1ac, #0a0a0b);
   --flap-edge: light-dark(rgb(60 50 20 / 0.18), rgb(0 0 0 / 0.7));
   --flap-upper: light-dark(#a85a00, #ffc23d);

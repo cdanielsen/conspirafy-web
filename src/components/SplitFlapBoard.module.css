@@ -1,5 +1,5 @@
 .board {
-  background: var(--color-surface);
+  background: var(--board-bg);
   border-radius: var(--radius-board);
   padding: 20px 22px 24px;
   box-shadow:
@@ -16,11 +16,11 @@
   font-weight: 600;
   font-size: 15px;
   letter-spacing: 0.18em;
-  color: var(--color-faint);
+  color: var(--board-label);
 }
 
 .full {
-  color: var(--color-accent-text);
+  color: var(--board-alert);
 }
 
 /* Flap sizes scale with the board's width, whatever the column count */
@@ -38,7 +38,9 @@
   border-radius: calc(var(--unit) * 0.1);
   overflow: hidden;
   background: linear-gradient(var(--flap-top) 50%, var(--flap-bottom) 50%);
-  box-shadow: inset 0 -1px 0 var(--flap-edge);
+  box-shadow:
+    inset 0 -1px 0 var(--flap-edge),
+    0 0 0 1px var(--flap-outline);
 }
 
 /* The hinge across the middle */
