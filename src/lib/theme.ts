@@ -17,7 +17,7 @@ export const THEME_STORAGE_KEY = "theme";
 
 /** The page background per theme, for the browser's own UI (theme-color) */
 export const THEME_COLORS: Record<Theme, string> = {
-  light: "#f4f1e8",
+  light: "#e5eaf0",
   dark: "#0c0c0d",
 };
 

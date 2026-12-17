@@ -16,38 +16,41 @@
 }
 
 :root {
-  --color-bg: light-dark(#f4f1e8, #0c0c0d);
-  --color-surface: light-dark(#fbf9f3, #161719);
-  --color-line: light-dark(#e0dacb, #26272b);
-  --color-control-line: light-dark(#cfc8b4, #34353a);
-  --color-ink: light-dark(#2a2925, #e9e6dc);
-  --color-ink-strong: light-dark(#1b1a17, #f2efe6);
-  --color-muted: light-dark(#5c584e, #a9a59a);
-  --color-faint: light-dark(#6b665a, #8d897f);
+  /* Light mode is "classified": blue-grey dossier paper, navy ink and
+     redaction-red capitals. Dark mode is the amber departures board. */
+  --color-bg: light-dark(#e5eaf0, #0c0c0d);
+  --color-surface: light-dark(#f7f9fb, #161719);
+  --color-line: light-dark(#ccd5e0, #26272b);
+  --color-control-line: light-dark(#b3bfce, #34353a);
+  --color-ink: light-dark(#1b2a41, #e9e6dc);
+  --color-ink-strong: light-dark(#0f1b2d, #f2efe6);
+  --color-muted: light-dark(#46566e, #a9a59a);
+  --color-faint: light-dark(#55657d, #8d897f);
 
-  /* Amber fills (the Re-roll button) look the same in both themes... */
-  --color-accent: #ffc23d;
-  --color-accent-hover: #ffd77a;
-  --color-on-accent: #1a1406;
-  /* ...but amber text on paper is unreadable, so text and focus rings use a
-     deep amber in light mode */
-  --color-accent-text: light-dark(#995200, #ffc23d);
-  --color-accent-text-hover: light-dark(#6e3b00, #ffd77a);
+  /* The Re-roll button: navy on paper, amber on the dark board */
+  --color-accent: light-dark(#14213d, #ffc23d);
+  --color-accent-hover: light-dark(#22335a, #ffd77a);
+  --color-on-accent: light-dark(#ffffff, #1a1406);
+  /* Title, links and "Need a claim?" */
+  --color-accent-text: light-dark(#b42318, #ffc23d);
+  --color-accent-text-hover: light-dark(#8f1c13, #ffd77a);
+  /* Keyboard focus rings: navy, as red would read as an error */
+  --color-focus: light-dark(#14213d, #ffc23d);
 
   /* The board's housing sits a step darker than the flaps in both themes,
      so each flap reads as a separate tile */
-  --board-bg: light-dark(#e4ddcc, #161719);
-  --board-label: light-dark(#5c584e, #8d897f);
-  --board-alert: light-dark(#8a4a00, #ffc23d);
-  --board-shadow: light-dark(rgb(60 50 20 / 0.12), rgb(0 0 0 / 0.5));
-  --flap-top: light-dark(#fdfbf6, #292a2e);
-  --flap-bottom: light-dark(#f3eee3, #202124);
+  --board-bg: light-dark(#c3cedb, #161719);
+  --board-label: light-dark(#3a4a61, #8d897f);
+  --board-alert: light-dark(#a01f14, #ffc23d);
+  --board-shadow: light-dark(rgb(15 27 45 / 0.15), rgb(0 0 0 / 0.5));
+  --flap-top: light-dark(#fdfeff, #292a2e);
+  --flap-bottom: light-dark(#eef2f7, #202124);
+  --flap-hinge: light-dark(#a9b6c6, #0a0a0b);
+  --flap-edge: light-dark(rgb(15 27 45 / 0.2), rgb(0 0 0 / 0.7));
   /* A hairline around each flap; dark mode needs none */
-  --flap-outline: light-dark(rgb(60 50 20 / 0.16), transparent);
-  --flap-hinge: light-dark(#c9c1ac, #0a0a0b);
-  --flap-edge: light-dark(rgb(60 50 20 / 0.18), rgb(0 0 0 / 0.7));
-  --flap-upper: light-dark(#a85a00, #ffc23d);
-  --flap-lower: light-dark(#1f1e1b, #f2efe6);
+  --flap-outline: light-dark(rgb(15 27 45 / 0.14), transparent);
+  --flap-upper: light-dark(#b42318, #ffc23d);
+  --flap-lower: light-dark(#0f1b2d, #f2efe6);
 
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-flap: "Barlow Condensed", "Arial Narrow", sans-serif;
