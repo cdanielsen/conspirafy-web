@@ -3,7 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#0c0c0d" />
+    <meta
+      name="theme-color"
+      content="#f4f1e8"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0c0c0d"
+      media="(prefers-color-scheme: dark)"
+    />
+    <script>
+      // Apply a saved theme before first paint (see src/lib/theme.ts: same
+      // storage key and colors)
+      try {
+        var theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.dataset.theme = theme;
+          var color = theme === "dark" ? "#0c0c0d" : "#f4f1e8";
+          document
+            .querySelectorAll('meta[name="theme-color"]')
+            .forEach(function (meta) {
+              meta.content = color;
+            });
+        }
+      } catch (e) {
+        // Storage blocked: follow the system setting
+      }
+    </script>
     <!-- viewport-fit=cover: full screen as a home screen app; the page pads
          itself with env(safe-area-inset-*) to clear the notch and home bar -->
     <meta

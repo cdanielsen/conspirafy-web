@@ -15,10 +15,17 @@
 }
 
 .header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px;
+}
+
+/* Theme switch above the npx hint, both flush right */
+.headerEnd {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: flex-end;
-  flex-wrap: wrap;
   gap: 16px;
 }
 
@@ -34,7 +41,7 @@
   font-size: 44px;
   line-height: 1.1;
   letter-spacing: 0.04em;
-  color: var(--color-amber);
+  color: var(--color-accent-text);
 }
 
 .tagline {
@@ -86,7 +93,7 @@
   border: 0;
   border-radius: 8px;
   background: none;
-  color: var(--color-amber);
+  color: var(--color-accent-text);
   font: 500 14px var(--font-sans);
   letter-spacing: 0;
   text-transform: none;
@@ -96,7 +103,7 @@
 /* Touch screens keep :hover after a tap, so only real pointers get it */
 @media (hover: hover) {
   .textButton:hover {
-    color: var(--color-amber-hover);
+    color: var(--color-accent-text-hover);
     background: var(--color-surface);
   }
 }
@@ -129,7 +136,7 @@
 }
 
 .roomLow {
-  color: var(--color-amber);
+  color: var(--color-accent-text);
 }
 
 .buttons {
@@ -162,13 +169,13 @@
 .primary {
   border: 0;
   padding: 0 22px;
-  background: var(--color-amber);
-  color: var(--color-on-amber);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   font-weight: 600;
 }
 
 .primary:hover {
-  background: var(--color-amber-hover);
+  background: var(--color-accent-hover);
 }
 
 .footer {
@@ -226,6 +233,11 @@
 
   .install {
     display: none;
+  }
+
+  /* Just the switch, top right beside the title */
+  .header {
+    align-items: start;
   }
 
   /* Re-roll full width, Copy and Share side by side under it */
